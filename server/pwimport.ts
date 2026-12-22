@@ -42,7 +42,7 @@ export type ImportedItem = {
   sourceId?: string;
 };
 
-export type ImportResult = { format: ImportFormat; items: ImportedItem[]; skipped: number; warnings: string[] };
+export type ImportResult = { format: ImportFormat; items: ImportedItem[]; skipped: number; /** passkeys in the file, which are not imported */ passkeys: number; warnings: string[] };
 
 const MAX_ITEMS = 20_000;
 const MAX_URLS = 10;
@@ -334,7 +334,7 @@ class Out {
     for (const [reason, n] of this.notes) warnings.push(`${n} ${n === 1 ? 'item' : 'items'} left out: ${reason}.`);
     if (this.passkeys) warnings.push(`${this.passkeys} ${this.passkeys === 1 ? 'passkey was' : 'passkeys were'} not imported: keep them in the old password manager or make new ones on your phone.`);
     if (this.cut) warnings.push(`The file has more than ${MAX_ITEMS} items: only the first ${MAX_ITEMS} were imported, ${this.cut} were not.`);
-    return { format, items: this.items, skipped: this.skipped, warnings };
+    return { format, items: this.items, skipped: this.skipped, passkeys: this.passkeys, warnings };
   }
 }
 
