@@ -127,6 +127,8 @@ a card PIN, goes into the item's notes as a `name: value` line after the item's 
 Passkeys in a Bitwarden JSON export are not imported (only the phones seal passkeys, see "Passkeys"): the preview says
 how many, before the person deletes the file.
 
+The additional websites of a KeePass (XML) entry (`KP2A_URL`, `KP2A_URL_1`, …) become websites of the item, after its URL.
+
 An export file on the person's paired computer imports without a file picker: `preview` and `import` take
 `{ macPath, mac? }` instead of the file's data (`passwordPreviewFromComputer` / `passwordImportFromComputer` in
 `web/api.ts`, so an agent's `api` tool has them). Dreamshift reads the file over the computer channel (`execOnMac`,
